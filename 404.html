@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="ScreenVault | خزنة الشاشة — ذاكرتك البصرية الفورية على جهازك: بحث OCR بالعربي والإنجليزي في كل ما رأيته على شاشتك، 100% محلياً وبدون إنترنت." />
+		<meta name="theme-color" content="#FAF8F5" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<script>
+			// Apply persisted language/theme before first paint to avoid a flash.
+			try {
+				var l = localStorage.getItem('screenvault-lang');
+				if (l === 'en' || l === 'ar') {
+					document.documentElement.lang = l;
+					document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+				}
+				var th = localStorage.getItem('screenvault-theme');
+				if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
+				else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
+					document.documentElement.dataset.theme = 'dark';
+			} catch (e) {}
+		</script>
+		<link href="/_app/immutable/entry/start.CVGg2gBr.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CPekQhXG.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/WYI2JVXF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BrxP26mY.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.CwT5O4fc.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CVpWRjwl.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BDugORub.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.CKFaHI8C.js" rel="modulepreload">
+		
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_xgncaj = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.CVGg2gBr.js"),
+						import("/_app/immutable/entry/app.CwT5O4fc.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
