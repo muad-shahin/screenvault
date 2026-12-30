@@ -1,0 +1,42 @@
+[package]
+name = "screenvault-desktop"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "ScreenVault desktop app (Tauri v2 shell over screenvault-core)."
+
+[lib]
+name = "screenvault_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri v2 (pinned major). tray-icon: system tray (close-to-tray app).
+# protocol-asset: serve frame WebPs from the app data dir to the webview
+# via convertFileSrc, scoped to that directory at runtime.
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Windows: real capture (xcap) + storage. Windows OCR and the Win32
+# foreground provider are cfg(windows) inside screenvault-core itself.
+[target.'cfg(windows)'.dependencies]
+screenvault-core = { path = "../../../crates/core", features = ["storage", "capture"] }
+# Launch-at-startup via the HKCU Run key (see autostart.rs). Same
+# windows crate version core uses.
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Registry"] }
+
+# Non-Windows (Linux dev/demo): storage only. xcap's Linux backend needs
+# PipeWire/X11 system libraries that headless dev boxes lack, so capture,
+# OCR, and foreground use the deterministic demo providers in
+# providers.rs and the app seeds synthetic frames (clearly logged).
+[target.'cfg(not(windows))'.dependencies]
+screenvault-core = { path = "../../../crates/core", features = ["storage"] }
+
+[features]
+default = []

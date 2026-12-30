@@ -1,0 +1,51 @@
+[package]
+name = "screenvault-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "ScreenVault core: local screen capture pipeline, frame diff, WebP encode, native OCR, privacy guard, SQLite+FTS5 search."
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+serde_json = "1"
+# Pure-Rust image handling: resize (downscale to <=1920 wide) and WebP
+# decoding for tests/thumbnails. No default codecs: only WebP is needed.
+image = { version = "0.25", default-features = false, features = ["webp"] }
+# Pure-Rust WebP codec (image-rs). 0.2.x supports LOSSY (VP8) encoding
+# with a 0-100 quality knob via EncoderParams { use_lossy, lossy_quality },
+# so no libwebp C binding is needed. See encode.rs.
+image-webp = "0.2"
+# SQLite with the C library compiled in (`bundled`), accepted exception to
+# the no-C rule (same as arabic-dictation): no system SQLite DLL needed.
+rusqlite = { version = "0.44", optional = true, features = ["bundled"] }
+# Cross-platform screen capture. Feature-gated: on Linux it may need X11 /
+# PipeWire system libraries, so default builds and tests do not require it.
+xcap = { version = "0.9", optional = true }
+
+# Native Windows OCR (Windows.Media.Ocr) + foreground-window Win32 APIs.
+# Target-gated so Linux builds never see it; compile-verified with
+# `cargo check --target x86_64-pc-windows-msvc`.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+default = []
+# SQLite storage backend (rusqlite). Storage types/traits and the
+# in-memory store are always compiled; this adds SqliteStore.
+storage = ["dep:rusqlite"]
+# Real screen capture via xcap. MockCaptureProvider is always available.
+capture = ["dep:xcap"]
+full = ["storage", "capture"]
