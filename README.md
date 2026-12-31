@@ -1,5 +1,9 @@
 # ScreenVault
 
+
+Uploading ScreenVaultLaunch-EN.mp4…
+
+
 **100% local visual screen memory.** ScreenVault periodically captures your
 primary monitor, skips unchanged and sensitive frames, stores lossy WebP
 images, OCRs them with the native Windows engine (Arabic + English, zero
